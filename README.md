@@ -24,3 +24,4 @@ pip install -r requirements.txt
 3. Run:
 python bot.py
 # habbitrackerbot
+# habbitrackerbot
