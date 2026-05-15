@@ -11,6 +11,7 @@ from telegram.ext import (
     filters,
 )
 
+import os
 
 conn = sqlite3.connect("database.db", check_same_thread=False)
 cursor = conn.cursor()
@@ -186,7 +187,7 @@ async def text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text("Format HH:MM")
 
 def main():
-    app = Application.builder().token("8717098178:AAEwH4dzMY2I8I4dMnLIXH8SfDuSfj27utg").build()
+    app = Application.builder().token(os.getenv("BOT_TOKEN")).build()
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(callback))
